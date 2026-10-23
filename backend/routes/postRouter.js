@@ -2,7 +2,7 @@
 const { Router } = require("express");
 const { createPost, getAllPosts, getAllPostsAuthor, getPostById, updatePost, deletePost } = require("../controllers/postController");
 const { getComments, addComment, updateComment, deleteComment } = require("../controllers/commentController");
-const { protect } = require("../middleware/authMiddleware");
+const { protect, optionalProtect } = require("../middleware/authMiddleware");
 
 const postRouter = Router();
 
@@ -11,7 +11,7 @@ const postRouter = Router();
 postRouter.post("/", protect, createPost);
 postRouter.get("/", getAllPosts); 
 postRouter.get("/all", protect, getAllPostsAuthor); // authors only: see all posts (including unpublished)
-postRouter.get("/:postId", getPostById);
+postRouter.get("/:postId", optionalProtect, getPostById);
 postRouter.put("/:postId", protect, updatePost);
 postRouter.delete("/:postId", protect, deletePost);
 

@@ -37,3 +37,33 @@ export async function protect(req, res, next) {
             return res.status(401).json({ message: "Not authorized, token failed" });
         }
 }
+
+
+export async function optionalProtect(req, res, next) {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return next();
+  }
+
+  const token = authHeader.split(" ")[1];
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    const user = await prisma.user.findUnique({
+      where: { id: decoded.id }
+    });
+
+    if (user) {
+      req.user = user;
+    }
+
+    return next();
+  } catch (error) {
+    // Invalid or expired credentials should not grant draft access.
+    return res.status(401).json({
+      message: "Invalid or expired token"
+    });
+  }
+}

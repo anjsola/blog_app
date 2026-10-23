@@ -17,6 +17,8 @@
           :title="article.title"
           :image="article.image || 'https://via.placeholder.com/150'"
           :content="article.content.substring(0, 100) + (article.content.length > 100 ? '...' : '')"
+
+          @click="openArticle(article.id)"
         >
         </ArticleCard>
       </div>
@@ -52,6 +54,19 @@ onMounted(async () => {
     console.error('Error fetching articles:', error)
   }
 })
+
+//open the article in a new page when clicked
+function openArticle(articleId) {
+  // Navigate to the article page with the article ID as a route parameter
+  // Assuming you have a route defined for the article page, e.g., /article/:id
+  // You can use the router to navigate to that page
+  // For example:
+  // this.$router.push({ name: 'ArticlePage', params: { id: articleId } })
+  window.location.href = `/article/${articleId}`; // Redirect to the article page
+}
+
+
+
 
 // const loading = ref(true) // Add a loading state
 

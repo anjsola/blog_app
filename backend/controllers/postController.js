@@ -53,6 +53,9 @@ async function getAllPosts(req, res) {
 async function getAllPostsAuthor(req, res) {
   try {
     const posts = await prisma.post.findMany({
+      where: {
+        authorId: req.user.id // only retrieve posts by the logged-in author
+      },
       include: {
         author: { select: { id: true, username: true } } // include the author information
       },
@@ -88,8 +91,12 @@ async function getPostById(req, res) {
 
 async function updatePost(req, res) {
   //find post and verify if the user is the author of the post
-  const { postId } = req.params;
+  const { postId } = Number(req.params.postId);
   const { title, content, published } = req.body;
+
+  if (!Number.isInteger(postId) || postId <= 0) {
+    return res.status(400).json({ error: "Invalid post ID" });
+  }
   try {
     const post = await prisma.post.findUnique({
       where: { id: parseInt(postId) }
@@ -101,6 +108,43 @@ async function updatePost(req, res) {
     if (post.authorId !== req.user.id) {
       return res.status(403).json({ error: "Unauthorized to update this post" });
     }
+
+    const data = {};
+
+    if (title !== undefined) {
+      if (typeof title !== "string" || !title.trim()) {
+        return res.status(400).json({
+          error: "Title cannot be empty"
+        });
+      }
+
+      data.title = title.trim();
+    }
+
+    if (content !== undefined) {
+      if (typeof content !== "string" || !content.trim()) {
+        return res.status(400).json({
+          error: "Content cannot be empty"
+        });
+      }
+
+      data.content = content;
+    }
+
+    if (published !== undefined) {
+      if (typeof published !== "boolean") {
+        return res.status(400).json({
+          error: "Published must be true or false"
+        });
+      }
+      data.published = published;
+    }
+
+    if (Object.keys(data).length === 0) {
+      return res.status(400).json({ error: "No valid fields to update" });
+    }
+
+
     // Proceed with the update
     const updatedPost = await prisma.post.update({
       where: { id: parseInt(postId) },
