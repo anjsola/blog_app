@@ -15,7 +15,7 @@ const routes = [
   { path: '/create-post', component: CreatePost },
   { path: '/login', component: Login },
   { path: '/signup', component: Signup },
-  { path: '/manage-posts', component: ManagePosts }
+  { path: '/manage-posts', component: ManagePosts, meta: { requiresAuth: true } }
 ]
 
 

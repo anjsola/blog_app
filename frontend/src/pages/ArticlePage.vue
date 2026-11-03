@@ -10,14 +10,32 @@
       <div v-else-if="article">
         <h1>{{ article.title }}</h1>
 
-        <p class="meta">By {{ article.author }} • {{ new Date(article.createdAt).toLocaleDateString() }}</p>
+        <p class="meta">By {{ article.author?.username || article.author || 'Unknown Author' }} • {{ new Date(article.createdAt).toLocaleDateString() }}</p>
 
-        <img :src="article.image || 'https://via.placeholder.com/150'" />
+        <img 
+          v-if="article.image"
+          :src="article.image"
+          alt="Article Image"
+        />
 
-        <p>
+        <p id="article-content">
           {{ article.content }}
         </p>
       </div>
+
+      <!-- comments -->
+       <section v-if="article" id="comments-section">
+        <h2>Comments</h2>
+        <div v-if="article.comments && article.comments.length > 0">
+          <div v-for="comment in article.comments" :key="comment.id" class="comment">
+            <p><strong>{{ comment.user?.username || comment.user || 'Anonymous' }}:</strong> {{ comment.content }}</p>
+            <p class="comment-meta">{{ new Date(comment.createdAt).toLocaleString() }}</p>
+          </div>
+        </div>
+        <div v-else>
+          <p>No comments yet. Be the first to comment!</p>
+        </div>
+       </section>
     </div>
   </div>
 </template>

@@ -11,6 +11,12 @@
         <button class="create-post">Create Post</button>
       </router-link>
       <button v-if="isLoggedIn" @click="logout">Logout</button>
+      <RouterLink
+        v-if="isLoggedIn"
+        to="/manage-posts"
+      >
+        Manage Posts
+      </RouterLink>
       
     </div>
   </nav>
