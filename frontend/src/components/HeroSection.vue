@@ -1,7 +1,7 @@
 <template>
   <section class="hero">
-    <div class="left">
-      <p class="tag">SOFTWARE ENGINEER IN PROGRESS</p>
+      <div class="left">
+        <p class="tag">SOFTWARE ENGINEER IN PROGRESS</p>
 
       <h1>
         Journey of a builder <br />
@@ -16,9 +16,12 @@
       </p>
 
       <div class="buttons">
-        <button class="primary">Sign up now!</button>
-        <button class="secondary">Github</button>
-        <a href="#">Read about me</a>
+        <RouterLink to="/signup">
+          <button class="primary">Sign up now!</button>
+        </RouterLink>
+        <RouterLink to="/login">
+          <button class="secondary">Log in</button>
+        </RouterLink>
       </div>
     </div>
 

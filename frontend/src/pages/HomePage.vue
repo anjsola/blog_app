@@ -15,8 +15,10 @@
       <ArticleCard
         v-for="article in articles"
         :key="article.id"
+        :id="article.id"
+        :content="article.content"
         :title="article.title"
-        :image="article.image || 'https://via.placeholder.com/150'"
+        :image="article.image"
       />
     </div>
     </section>

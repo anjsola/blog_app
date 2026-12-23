@@ -4,7 +4,7 @@ const { prisma } = require("../lib/prisma");
 // GET /posts/:postId/comments
 //get all comments for a specific published post
 async function getComments(req, res) {
-    const { postId } = Number(req.params.postId);
+    const postId = Number(req.params.postId);
 
     if (!Number.isInteger(postId) || postId <= 0) {
         return res.status(400).json({ error: "Invalid post ID" });
@@ -38,7 +38,7 @@ async function getComments(req, res) {
 
 // POST /posts/:postId/comments
 async function addComment(req, res) {
-    const { postId } = req.params;
+    const postId = Number(req.params.postId);
     const { content } = req.body;
 
     if (!Number.isInteger(postId) || postId <= 0) {
@@ -76,8 +76,8 @@ async function addComment(req, res) {
 
 // PUT /posts/:postId/comments/:commentId
 async function updateComment(req, res) {
-    const { postId } = Number(req.params.postId);
-    const { commentId } = Number(req.params.commentId);
+    const postId  = Number(req.params.postId);
+    const commentId = Number(req.params.commentId);
     const { content } = req.body;
 
     if (!Number.isInteger(postId) || postId <= 0 || !Number.isInteger(commentId) || commentId <= 0) {
@@ -120,8 +120,8 @@ async function updateComment(req, res) {
 
 // DELETE /posts/:postId/comments/:commentId
 async function deleteComment(req, res) {
-    const { postId } = Number(req.params.postId);
-    const { commentId } = Number(req.params.commentId);
+    const postId = Number(req.params.postId);
+    const commentId = Number(req.params.commentId);
 
     if (!Number.isInteger(postId) || postId <= 0 || !Number.isInteger(commentId) || commentId <= 0) {
         return res.status(400).json({ error: "Invalid post or comment ID" });

@@ -41,7 +41,8 @@ async function getAllPosts(req, res) {
       },
       orderBy: {
         createdAt: 'desc' // order by creation date, newest first
-      } 
+      },
+      take: 4
     });
     res.json(posts);
   } catch (error) {

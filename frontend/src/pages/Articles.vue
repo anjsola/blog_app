@@ -8,7 +8,14 @@
       </div>
 
     <section class="articles">
-      <h1>All Articles</h1>
+      <div class="top">
+        <h2>Latest articles</h2>
+        <span @click="$router.push('/categories')">All categories ></span>
+      </div>
+
+      <div v-if="loading">Loading articles...</div>
+
+      <div v-else-if="articles.length === 0"> No published articles yet. </div>
 
       <div class="grid">
         <ArticleCard
